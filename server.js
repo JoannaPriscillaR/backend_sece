@@ -32,7 +32,8 @@ try {
 
 app.get('/products',async (req,res)=>{
 try {
-  let fetchedproducts=await product.find();
+    let productslimit=req.query.maxlimit
+  let fetchedproducts=await product.find().limit(productslimit);
   res.status(200).json(fetchedproducts)
 } catch (error) {
     res.json({msg:error.message})
