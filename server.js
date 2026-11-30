@@ -1,12 +1,16 @@
 const express=require('express')
 const morgan=require('morgan')
+const cors=require('cors')
 const connection=require('./config/db')
 const product=require('./models/productmodels')
+const limiter=require('./middlewares/ratelimit')
 const app=express();
 const port=3000
 
 app.use(express.json())
 app.use(morgan('combined'))
+app.use(cors())
+app.use(limiter)
 
 app.get('/health',(req,res)=>{
 res.json({msg:"server is active 🟢"})
