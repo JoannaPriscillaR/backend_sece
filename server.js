@@ -40,6 +40,36 @@ try {
 }
 })
 
+app.get('/product',async (req,res)=>{
+try {
+    let productid=req.query.pid
+  await product.findOne({id:productid})
+} catch (error) {
+    res.json({msg:error.message})
+}
+})
+
+app.delete('/product/:id',async (req,res)=>{
+try {
+  let proid=req.params.id
+ await product.findByIdAndDelete(proid);
+  res.json({msg:"product is delted succesfully"})
+} catch (error) {
+    res.json({msg:error.message})
+}
+})
+
+app.patch('/product/:id',async (req,res)=>{
+try {
+ let prodid=req.params.id
+ await product.findByIdAndUpdate(prodid,req.body)
+   res.json({msg:"product updated succesfully"})
+} catch (error) {
+    res.json({msg:error.message})
+}
+})
+
+
 
 
 
