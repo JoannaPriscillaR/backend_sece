@@ -1,8 +1,10 @@
 const express=require('express')
 const morgan=require('morgan')
 const cors=require('cors')
+const bcrypt=require('bcrypt')
 const connection=require('./config/db')
 const product=require('./models/productmodels')
+const Users=require('./models/usermodel')
 const limiter=require('./middlewares/ratelimit')
 const app=express();
 const port=3000
@@ -73,8 +75,26 @@ try {
 }
 })
 
+//=====user routes===========================
+app.post('/register',async (req,res)=>{
+const {username,password,email,role}=req.body
+//c1-verify whether user is providing all the details or not??
+if(!username || !password  || !email || !role)
+{
+    return  res.json({msg:"missing fields"})
+}
+//c2-check whether the user already exist or not
+  let userfound=await Users.findOne({username})
+  if(userfound){
+    return res.json({msg:"user already exists"})
+  }
+  //T-hash the passwords before storing them in db
+ let hashedpassword=await bcrypt.hash(password,10)
+await Users.create({username,password:hashedpassword,email,role})
 
+res.json({msg:"Registration Successfull"})
 
+})
 
 
 app.listen(port,()=>{
