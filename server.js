@@ -2,12 +2,14 @@ const express=require('express')
 const morgan=require('morgan')
 const cors=require('cors')
 const bcrypt=require('bcrypt')
+require('dotenv').config()
 const connection=require('./config/db')
 const product=require('./models/productmodels')
 const Users=require('./models/usermodel')
 const limiter=require('./middlewares/ratelimit')
+const sendemail=require('./utils/gmail')
 const app=express();
-const port=3000
+const port=process.env.PORT || 3000
 
 app.use(express.json())
 app.use(morgan('combined'))
@@ -93,8 +95,33 @@ if(!username || !password  || !email || !role)
 await Users.create({username,password:hashedpassword,email,role})
 
 res.json({msg:"Registration Successfull"})
+await sendemail(email,username);
 
 })
+
+app.post('/login',async (req,res)=>{
+const {email,password}=req.body
+//c1
+if(!email || !password)
+{
+  return res.json({msg:"missing fields"})
+}
+//c2-check the email is correct are not
+let userfound=await Users.findOne({email})
+if(!userfound){
+  return res.json({msg:"email or password is wrong"})
+}
+//c3-check the password is correct or not
+let ispassword=await bcrypt.compare(password,userfound.password)
+if(!ispassword){
+  return res.json({msg:"email or password is wrong"})
+}
+
+res.json({msg:"login successfull"})
+})
+
+
+
 
 
 app.listen(port,()=>{
