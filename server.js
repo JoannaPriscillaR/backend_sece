@@ -2,6 +2,7 @@ const express=require('express')
 const morgan=require('morgan')
 const cors=require('cors')
 const bcrypt=require('bcrypt')
+const jwt=require('jsonwebtoken')
 require('dotenv').config()
 const connection=require('./config/db')
 const product=require('./models/productmodels')
@@ -116,8 +117,13 @@ let ispassword=await bcrypt.compare(password,userfound.password)
 if(!ispassword){
   return res.json({msg:"email or password is wrong"})
 }
-
-res.json({msg:"login successfull"})
+let token=await jwt.sign({useremail:email,aud:'sece backend'},
+  process.env.JWTSECRET,
+  {expiresIn:'10d'}
+)
+res.json({msg:"login successfull",
+  token
+})
 })
 
 
