@@ -41,7 +41,7 @@ let ispassword=await bcrypt.compare(password,userfound.password)
 if(!ispassword){
   return res.json({msg:"email or password is wrong"})
 }
-let token=await jwt.sign({useremail:email,aud:'sece backend'},
+let token=await jwt.sign({useremail:email,role:userfound.role,aud:'sece backend'},
   process.env.JWTSECRET,
   {expiresIn:'10d'}
 )

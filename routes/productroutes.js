@@ -1,4 +1,6 @@
 const express=require('express')
+const auth=require('../middlewares/aunthentication')
+const accessroles=require('../middlewares/authorization')
 const {createproducts,
     bulkproducts,
     fetchallproducts,
@@ -6,10 +8,10 @@ const {createproducts,
     upadteproduct,
     deleteproduct}=require('../controllers/productcontrollers')
 const router=express.Router()
-router.post('/products',createproducts)
-router.post('/bulkproducts',bulkproducts)
-router.get('/products',fetchallproducts)
-router.get('/product',fetchproduct)
-router.patch('/product/:id',upadteproduct)
-router.delete('/product/:id',deleteproduct)
+router.post('/products',auth,accessroles("seller","admin"),createproducts)
+router.post('/bulkproducts',auth,accessroles("seller","admin"),bulkproducts)
+router.get('/products',auth,fetchallproducts)
+router.get('/product',auth,fetchproduct)
+router.patch('/product/:id',auth,accessroles("seller","admin"),upadteproduct)
+router.delete('/product/:id',auth,accessroles("seller","admin"),deleteproduct)
 module.exports=router
