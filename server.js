@@ -1,7 +1,7 @@
 require('dotenv').config()
 const app=require('./app')
 const connection=require('./config/db')
-const port=process.env.PORT || 3000
+const port=process.env.PORT || 2000
 
 const required=['MONGODBURL','JWTSECRET']
 const missing=required.filter((key)=>!process.env[key])

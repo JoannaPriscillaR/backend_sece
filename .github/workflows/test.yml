@@ -1,0 +1,14 @@
+name: Run Tests
+
+on: [push, pull_request]      # WHEN does it run
+
+jobs:
+  test:
+    runs-on: ubuntu-latest    # WHERE: a fresh Linux machine from GitHub
+    steps:
+      - uses: actions/checkout@v4        # 1. download my code
+      - uses: actions/setup-node@v4      # 2. install Node
+        with:
+          node-version: 22
+      - run: npm ci                      # 3. install packages (exact versions from the lock file)
+      - run: npm test                    # 4. run Jest
