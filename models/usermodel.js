@@ -1,9 +1,9 @@
 const mongoose=require('mongoose')
 
 let userschema=new mongoose.Schema({
-    username:{type:String,required:true,unique:true},
-    password:{type:String,required:true,minlength:8},
-    email:{type:String,required:true,unique:true},
+    username:{type:String,required:true,unique:true,trim:true},
+    password:{type:String,required:true}, //bcrypt hash; plain password rules live in validators/userschemas.js
+    email:{type:String,required:true,unique:true,lowercase:true,trim:true},
     role:{type:String,enum:["seller","buyer","admin"],required:true},
 },{timestamps:true})
 

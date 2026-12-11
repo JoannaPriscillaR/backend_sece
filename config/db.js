@@ -7,7 +7,7 @@ let connection=async()=>{
           console.log("db connected")
     } catch (error) {
         console.log(error.message)
-        process.exit(0)
+        process.exit(1)
     }
 }
 
