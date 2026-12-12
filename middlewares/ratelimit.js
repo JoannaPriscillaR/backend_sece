@@ -2,10 +2,9 @@ const {rateLimit}=require('express-rate-limit')
 
 //general limit for every route
 const limiter = rateLimit({
-	windowMs: 15 * 60 * 1000, // 15 minutes
-	limit: 3000, // Limit each IP to 3000 requests per 15 minutes
-	standardHeaders: 'draft-8', // combined `RateLimit` header
-	legacyHeaders: false, // Disable the `X-RateLimit-*` headers.
+	windowMs: 15 * 60 * 1000, 
+	limit: 3000, 
+	standardHeaders: 'draft-8', 
 	ipv6Subnet: 56,
 })
 
